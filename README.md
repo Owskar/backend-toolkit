@@ -197,4 +197,4 @@ npm run build      # bundle to dist/ (CJS + type declarations)
 
 ## License
 
-ISC © Owskar
+ISC © Owskar Ganbawale
