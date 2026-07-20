@@ -7,7 +7,7 @@ validation, logging, and env loading. One package, no boilerplate.
 ## Install
 
 ```bash
-npm install backend-toolkit
+npm install @owskar/backend-toolkit
 ```
 
 ## Quick start
