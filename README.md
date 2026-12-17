@@ -1,5 +1,10 @@
 # backend-toolkit
 
+[![npm](https://img.shields.io/npm/v/@owskar/backend-toolkit?color=cb3837&logo=npm)](https://www.npmjs.com/package/@owskar/backend-toolkit)
+[![Node.js CI](https://github.com/Owskar/backend-toolkit/actions/workflows/node.yml/badge.svg)](https://github.com/Owskar/backend-toolkit/actions/workflows/node.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+![Node](https://img.shields.io/badge/node-18%20%7C%2020%20%7C%2022-339933?logo=node.js&logoColor=white)
+
 Small, dependency-light utilities for Node.js backend developers — response
 helpers, async error handling, JWT, password hashing, dates, pagination,
 validation, logging, and env loading. One package, no boilerplate.
@@ -13,7 +18,7 @@ npm install @owskar/backend-toolkit
 ## Quick start
 
 ```js
-const { success, error, asyncHandler } = require("backend-toolkit");
+const { success, error, asyncHandler } = require("@owskar/backend-toolkit");
 
 app.get(
   "/users/:id",
@@ -29,7 +34,7 @@ Everything is also available as named imports (works via Node's ESM
 interop for CommonJS packages):
 
 ```js
-import { success, error, asyncHandler } from "backend-toolkit";
+import { success, error, asyncHandler } from "@owskar/backend-toolkit";
 ```
 
 ## Modules
@@ -39,7 +44,7 @@ import { success, error, asyncHandler } from "backend-toolkit";
 Consistent success/error response envelopes for your API.
 
 ```js
-const { success, error } = require("backend-toolkit");
+const { success, error } = require("@owskar/backend-toolkit");
 
 success({ id: 1 }, "User fetched");
 // { success: true, statusCode: 200, message: "User fetched", data: { id: 1 }, timestamp: "..." }
@@ -58,7 +63,7 @@ forwarded to `next()` instead of crashing the process or requiring a
 try/catch in every controller.
 
 ```js
-const { asyncHandler } = require("backend-toolkit");
+const { asyncHandler } = require("@owskar/backend-toolkit");
 
 app.get(
   "/orders",
@@ -74,7 +79,7 @@ app.get(
 Thin wrapper around `jsonwebtoken`.
 
 ```js
-const { signToken, verifyToken, decodeToken } = require("backend-toolkit");
+const { signToken, verifyToken, decodeToken } = require("@owskar/backend-toolkit");
 
 const token = signToken({ userId: 1 }, process.env.JWT_SECRET, { expiresIn: "1h" });
 const payload = verifyToken(token, process.env.JWT_SECRET); // throws on invalid/expired
@@ -86,7 +91,7 @@ const claims = decodeToken(token); // reads claims without verifying the signatu
 Thin wrapper around `bcryptjs`.
 
 ```js
-const { hashPassword, comparePassword } = require("backend-toolkit");
+const { hashPassword, comparePassword } = require("@owskar/backend-toolkit");
 
 const hash = await hashPassword("Sup3rSecret!"); // default 10 salt rounds
 const matches = await comparePassword("Sup3rSecret!", hash); // true
@@ -105,7 +110,7 @@ const {
   diff,
   isBefore,
   isAfter,
-} = require("backend-toolkit");
+} = require("@owskar/backend-toolkit");
 
 formatDate(new Date(), "YYYY-MM-DD");
 addTime(new Date(), 7, "day");
@@ -116,7 +121,7 @@ isBefore("2024-01-01", "2024-02-01"); // true
 ### Pagination
 
 ```js
-const { paginate, getPaginationParams } = require("backend-toolkit");
+const { paginate, getPaginationParams } = require("@owskar/backend-toolkit");
 
 const { page, limit } = getPaginationParams(req.query); // parses & clamps req.query
 const meta = paginate({ page, limit, totalItems: await User.countDocuments() });
@@ -128,7 +133,7 @@ const meta = paginate({ page, limit, totalItems: await User.countDocuments() });
 Built on `zod`. `validate()` never throws — it returns a normalized result.
 
 ```js
-const { validate, rules } = require("backend-toolkit");
+const { validate, rules } = require("@owskar/backend-toolkit");
 const { z } = require("zod");
 
 const schema = z.object({ email: rules.email, password: rules.password });
@@ -149,7 +154,7 @@ Structured JSON logging (`pino`) in production; colorized, readable console
 output in development — no extra `pino-pretty` dependency required.
 
 ```js
-const { logger, createLogger } = require("backend-toolkit");
+const { logger, createLogger } = require("@owskar/backend-toolkit");
 
 logger.info("Server started");
 logger.error("Something went wrong", err);
@@ -166,7 +171,7 @@ Loads `.env` via `dotenv` and, optionally, validates `process.env` against a
 Zod schema — so misconfiguration fails fast at startup.
 
 ```js
-const { loadEnv } = require("backend-toolkit");
+const { loadEnv } = require("@owskar/backend-toolkit");
 const { z } = require("zod");
 
 const env = loadEnv(
