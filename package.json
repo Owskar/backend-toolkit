@@ -1,6 +1,6 @@
 {
   "name": "@owskar/backend-toolkit",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A collection of small, dependency-light utilities for Node.js backend developers: response helpers, async error handling, JWT, password hashing, dates, pagination, validation, logging and env loading.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -53,7 +53,6 @@
   },
   "homepage": "https://github.com/Owskar/backend-toolkit#readme",
   "dependencies": {
-    "backend-toolkit": "^1.0.0",
     "bcryptjs": "^3.0.3",
     "chalk": "^4.1.2",
     "dayjs": "^1.11.21",
